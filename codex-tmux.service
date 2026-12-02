@@ -1,0 +1,11 @@
+[Unit]
+Description=Codex CLI running inside a detached tmux session
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/tmux new-session -d -s codex /usr/local/bin/codex
+ExecStop=/usr/bin/tmux kill-session -t codex
+
+[Install]
+WantedBy=default.target
